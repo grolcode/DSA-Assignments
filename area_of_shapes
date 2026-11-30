@@ -1,0 +1,55 @@
+
+import math
+from dataclasses import dataclass
+
+@dataclass
+class Rectangle:
+    width: float
+    height: float
+
+@dataclass
+class Circle:
+    radius: float
+
+@dataclass
+class Cuboid:
+    length: float
+    width: float
+    height: float
+
+@dataclass
+class Triangle:
+    base: float
+    height: float
+
+
+def area(shape):
+    if isinstance(shape, Rectangle):
+        return shape.width * shape.height
+
+    elif isinstance(shape, Circle):
+        return math.pi * shape.radius ** 2
+
+    elif isinstance(shape, Cuboid):
+        l = shape.length
+        w = shape.width
+        h = shape.height
+        return 2 * (l*w + l*h + w*h)
+
+    elif isinstance(shape, Triangle):
+        return 0.5 * shape.base * shape.height
+
+
+shapes = [
+    Rectangle(5, 4),
+    Circle(3),
+    Cuboid(2, 3, 4),
+    Triangle(6, 5)
+]
+
+for shape in shapes:
+    print(type(shape).__name__, "area =", round(area(shape), 2))
+
+
+c = Cuboid(2, 3, 4)
+print("Cuboid volume =", c.length * c.width * c.height)
